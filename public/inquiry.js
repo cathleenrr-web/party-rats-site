@@ -21,6 +21,7 @@
       if (!res.ok) throw new Error(data.error || 'Something went wrong.');
       form.reset();
       form.classList.add('is-sent');
+      if (window.gtag) gtag('event', 'generate_lead', { method: 'inquiry_form' });
       status.textContent = 'Got it. We’ll be in touch soon.';
     } catch (err) {
       status.textContent = err.message + ' You can also email hello@thepartyrats.com.';
